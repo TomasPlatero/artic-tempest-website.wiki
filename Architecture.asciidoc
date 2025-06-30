@@ -1,5 +1,3 @@
-= Architecture
-
 This section describes the overall architecture, folder structure, and major components of GuildBoard.
 
 == Tech Stack
