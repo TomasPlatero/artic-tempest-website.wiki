@@ -1,6 +1,6 @@
 Thank you for your interest in contributing to GuildBoard! We welcome all types of contributions, from bug reports and documentation fixes to new features and tests.
 
-\== How to Report Issues
+== How to Report Issues
 
 1. Search existing issues to avoid duplicates.
 2. If you find a bug or have a feature suggestion, open a new issue with one of the templates:
