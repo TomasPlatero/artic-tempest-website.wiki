@@ -1,0 +1,68 @@
+Thank you for your interest in contributing to GuildBoard! We welcome all types of contributions, from bug reports and documentation fixes to new features and tests.
+
+\== How to Report Issues
+
+1. Search existing issues to avoid duplicates.
+2. If you find a bug or have a feature suggestion, open a new issue with one of the templates:
+
+   * **Bug report**: describe the steps to reproduce, expected vs. actual behavior, and any relevant logs or screenshots.
+   * **Feature request**: describe the desired functionality, possible use cases, and any proposed solutions or examples.
+
+\== How to Contribute Code
+
+## . Fork the repository and clone your fork:
+
+git clone [https://github.com/](https://github.com/)<your-username>/guildboard.git
+cd guildboard
+-------------
+
+## . Create a feature branch from **develop**:
+
+git checkout develop
+git pull origin develop
+git checkout -b feature/your-feature-name
+-----------------------------------------
+
+. Implement your changes following our coding conventions:
+\*
+\*\* Use TypeScript and Angular best practices.
+\*\* Run `npm run lint` and fix any ESLint errors.
+\*\* Add or update unit tests; ensure test coverage.
+\*\* Write clear commit messages following Conventional Commits:
+
+* `feat(auth): add logout endpoint`
+* `fix(dashboard): correct icon alignment`
+*
+
+## . Push your branch to your fork and open a Pull Request against `develop`:
+
+## git push origin feature/your-feature-name
+
+\=== Pull Request Checklist
+
+* [ ] PR title follows format: `<type>(<scope>): <summary>`
+* [ ] Linked to one or more issues (e.g., `Closes #123`)
+* [ ] All tests pass and coverage has not decreased
+* [ ] Code is formatted with Prettier (`npm run format`)
+* [ ] ESLint and build pipelines pass
+* [ ] Documentation updated (README, wiki, API docs)
+
+\== Coding Standards
+
+* **Prettier**: run `npm run format` before committing.
+* **ESLint**: run `npm run lint` to enforce code quality.
+* **Testing**: use Jest/Karma for unit tests; run `npm test`.
+
+\== Communication
+
+* Use GitHub Discussions for general questions and design proposals.
+* Mention reviewers using `@TomasPlatero` or team handles.
+* Be respectful and clear in comments and commit messages.
+
+\== Code of Conduct
+
+By participating in this project, you agree to abide by our [Code of Conduct](CODE_OF_CONDUCT.md). Please read it to understand the community norms.
+
+\== Thank You!
+
+We appreciate your contributions. Together, we make GuildBoard better for everyone.
