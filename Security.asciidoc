@@ -1,11 +1,13 @@
+\= Security
+
 This section outlines the security policies, tools, and best practices for GuildBoard.
 
 \== Security Policy
 
 GuildBoard adheres to the following policy for reporting and handling vulnerabilities:
 
-* Open a [[private security advisory](https://chatgpt.com/security/advisories/new)](../../security/advisories/new) on GitHub.
-* Alternatively, email the security team at **[[security@guildboard.dev](mailto:security@guildboard.dev)](mailto:security@guildboard.dev)**.
+* Open a [private security advisory](../../security/advisories/new) on GitHub.
+* Alternatively, email the security team at **[security@guildboard.dev](mailto:security@guildboard.dev)**.
 * Response time: within 72 hours.
 * Resolution target: critical issues fixed within 7 days.
 
@@ -42,7 +44,7 @@ GuildBoard integrates both static analysis and linting:
 ---
 
 app.enableCors({
-origin: '[http://localhost:4200/](http://localhost:4200)',
+origin: '[http://localhost:4200](http://localhost:4200)',
 credentials: true
 });
 ---
