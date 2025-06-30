@@ -1,106 +1,74 @@
-\= API Documentation
+= API Documentation
 
 This section describes the REST API endpoints provided by the GuildBoard backend (NestJS + Supabase) and how the frontend interacts with them.
 
-\== Authentication
+== Authentication
 
-\=== GET /auth/login
+=== GET /auth/login
 
-*URL*:: `/auth/login`
-*Method*:: GET
-*Description*:: Redirects the user to Battle.net OAuth2 authorization endpoint.
+URL:: /auth/loginMethod:: GETDescription:: Redirects the user to Battle.net OAuth2 authorization endpoint.
 
-\=== GET /auth/callback
+=== GET /auth/callback
 
-*URL*:: `/auth/callback`
-*Method*:: GET
-*Query Params*:: `code` (string)
-*Response*:: JSON containing `accessToken`, `refreshToken`, and user profile data.
+URL:: /auth/callbackMethod:: GETQuery Params:: code (string)Response:: JSON containing accessToken, refreshToken, and user profile data.
 
-\== Guild Endpoints
+== Guild Endpoints
 
-\=== GET /api/guild
+=== GET /api/guild
 
-*URL*:: `/api/guild`
-*Method*:: GET
-*Headers*:: `Authorization: Bearer <accessToken>`
-*Response*:: JSON object:
-
-```
 {
-  "name": "Example Guild",
-  "realm": "Azeroth",
-  "faction": "Alliance",
-  "memberCount": 42,
-  "progression": {
-    "raidName": "Castle Nathria",
-    "normal": { "killed": 10, "total": 10 },
-    "heroic": { "killed": 8, "total": 10 },
-    "mythic": { "killed": 5, "total": 10 }
-  }
+"name": "Example Guild",
+"realm": "Azeroth",
+"faction": "Alliance",
+"memberCount": 42,
+"progression": {
+"raidName": "Castle Nathria",
+"normal": { "killed": 10, "total": 10 },
+"heroic": { "killed": 8, "total": 10 },
+"mythic": { "killed": 5, "total": 10 }
 }
-```
+}
 
-\=== GET /api/guild/members
+=== GET /api/guild/members
 
-*URL*:: `/api/guild/members`
-*Method*:: GET
-*Headers*:: `Authorization: Bearer <accessToken>`
-*Response*:: Array of member objects:
-
-```
 [
-  { "name": "PlayerOne", "class": "Mage", "itemLevel": 456, "role": "DPS" },
-  { "name": "PlayerTwo", "class": "Healer", "itemLevel": 472, "role": "Healer" }
+{ "name": "PlayerOne", "class": "Mage", "itemLevel": 456, "role": "DPS" },
+{ "name": "PlayerTwo", "class": "Healer", "itemLevel": 472, "role": "Healer" }
 ]
-```
 
-\=== GET /api/guild/progression
+=== GET /api/guild/progression
 
-*URL*:: `/api/guild/progression`
-*Method*:: GET
-*Headers*:: `Authorization: Bearer <accessToken>`
-*Response*:: Progress per raid difficulty:
-
-```
 {
-  "raidName": "Sanctum of Domination",
-  "normal": { "killed": 11, "total": 11 },
-  "heroic": { "killed": 9, "total": 11 },
-  "mythic": { "killed": 6, "total": 11 }
+"raidName": "Sanctum of Domination",
+"normal": { "killed": 11, "total": 11 },
+"heroic": { "killed": 9, "total": 11 },
+"mythic": { "killed": 6, "total": 11 }
 }
-```
 
-\== Mythic+ Endpoints
+== Mythic+ Endpoints
 
-\=== GET /api/mythicplus/runs
+=== GET /api/mythicplus/runs
 
-*URL*:: `/api/mythicplus/runs`
-*Method*:: GET
-*Headers*:: `Authorization: Bearer <accessToken>`
-*Response*:: Array of run objects:
-
-```
 [
-  { "dungeon": "Sanguine Depths", "level": 20, "player": "PlayerOne" },
-  { "dungeon": "Halls of Atonement", "level": 18, "player": "PlayerTwo" }
+{ "dungeon": "Sanguine Depths", "level": 20, "player": "PlayerOne" },
+{ "dungeon": "Halls of Atonement", "level": 18, "player": "PlayerTwo" }
 ]
-```
 
 == Error Handling
 
 All endpoints return standard HTTP status codes. Errors are returned in the following format:
 
-```
 {
-  "statusCode": 400,
-  "error": "Bad Request",
-  "message": "Invalid parameters"
+"statusCode": 400,
+"error": "Bad Request",
+"message": "Invalid parameters"
 }
-```
 
 == Notes
 
-* All requests must include a valid `accessToken` in the `Authorization` header.
-* Rate limiting is enforced by Blizzard API; implement retries with exponential backoff.
-* For detailed backend implementation, refer to the [guildboard-api repository](https://github.com/TomasPlatero/guildboard-api).
+All requests must include a valid accessToken in the Authorization header.
+
+Rate limiting is enforced by Blizzard API; implement retries with exponential backoff.
+
+For detailed backend implementation, refer to the repository at https://github.com/TomasPlatero/guildboard-api.
+
