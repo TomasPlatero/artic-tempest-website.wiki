@@ -1,0 +1,41 @@
+= Getting Started
+
+This section will guide you through setting up the development environment for GuildBoard and running the application locally.
+
+== Prerequisites
+
+* Node.js (version 16 or higher)
+* npm or yarn package manager
+* Angular CLI (globally installed)
+* A Blizzard API account with credentials
+* Raider.io API access (optional but recommended)
+
+== Installation
+
+. Clone the repository
+----
+git clone https://github.com/TomasPlatero/guildboard.git
+cd guildboard
+----
+
+. Install dependencies
+----
+npm install
+----
+
+. Configure environment variables
+* Create a `.env` file at the project root, or edit `src/environments/environment.ts`
+* Add your Blizzard API keys, for example:
+----
+BLIZZARD_CLIENT_ID=your_client_id
+BLIZZARD_CLIENT_SECRET=your_client_secret
+RAIDERIO_API_KEY=optional_raiderio_key
+----
+
+. Run the development server
+----
+ng serve
+----
+
+. Open the app in your browser  
+Navigate to http://localhost:4200
