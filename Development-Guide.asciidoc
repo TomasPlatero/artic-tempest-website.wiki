@@ -1,0 +1,92 @@
+This section outlines the branching strategy, pull request conventions, coding standards, and best practices for contributing to GuildBoard.
+
+== Branching Strategy
+
+We follow a simplified Git Flow model with the following branches:
+
+master:: production-ready code; only merged via PR from develop.
+
+develop:: main integration branch; all feature and hotfix branches merge here first.
+
+feature/*:: individual feature branches created off develop, named feature/your-feature-name.
+
+hotfix/*:: urgent fixes branched off master, named hotfix/issue-123-fix.
+
+=== Workflow
+
+Create a feature branch:
+
+git checkout develop
+git pull origin develop
+git checkout -b feature/login-battlenet
+
+Work and commit locally with clear messages.
+
+Push branch to remote:
+
+git push origin feature/login-battlenet
+
+Open a Pull Request targeting develop.
+
+When approved and tests pass, merge into develop.
+
+For releases, merge develop into master and tag:
+
+git checkout master
+git merge develop
+git tag -a v0.1.0 -m "Release v0.1.0"
+git push origin master --tags
+
+== Pull Request Conventions
+
+Title:: concise summary, e.g. feat(auth): add Battle.net login or fix(dashboard): correct progress colors.
+
+Description:: include:
+
+Objective: what does this PR solve or add?
+
+Changes: bullet list of main modifications.
+
+How to test: steps to reproduce and verify.
+
+Labels:: apply appropriate labels (e.g. feature, bug, chore).
+
+Reviewers:: assign at least one reviewer.
+
+Linked issues:: reference the related issue with Closes #X.
+
+== Coding Standards
+
+Formatting::
+
+Use Prettier for code formatting (2-space indent, semicolons off).
+
+Install via npm install --save-dev prettier and configure .prettierrc.
+
+Linting::
+
+Enforce ESLint rules for Angular and TypeScript.
+
+Run npm run lint before committing.
+
+Commit Messages:: follow Conventional Commits:
+
+feat(scope): description
+
+fix(scope): description
+
+chore: description
+
+Documentation:: update related docs or README if behavior changes.
+
+== Best Practices
+
+Write unit tests for new components (ng generate component xyz --flat --spec).
+
+Use Angular’s Dependency Injection (@Injectable, providedIn: 'root').
+
+Avoid logic in components; move to services under core/.
+
+Leverage observables and the async pipe in templates.
+
+Keep components and modules small and focused.
