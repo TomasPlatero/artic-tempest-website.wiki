@@ -1,5 +1,3 @@
-= API Documentation
-
 This section describes the REST API endpoints provided by the GuildBoard backend (NestJS + Supabase) and how the frontend interacts with them.
 
 == Authentication
@@ -70,5 +68,4 @@ All requests must include a valid accessToken in the Authorization header.
 
 Rate limiting is enforced by Blizzard API; implement retries with exponential backoff.
 
-For detailed backend implementation, refer to the repository at https://github.com/TomasPlatero/guildboard-api.
-
+For detailed backend implementation, refer to the repository at https://github.com/TomasPlatero/guildboard-api
