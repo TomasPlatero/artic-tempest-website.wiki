@@ -25,7 +25,7 @@ git checkout -b feature/your-feature-name
 
 . Implement your changes following our coding conventions:
 *
-*\* Use TypeScript and Angular best practices.
+* Use TypeScript and Angular best practices.
 *\* Run `npm run lint` and fix any ESLint errors.
 *\* Add or update unit tests; ensure test coverage.
 *\* Write clear commit messages following Conventional Commits:
