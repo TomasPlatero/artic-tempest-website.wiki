@@ -8,7 +8,7 @@ Thank you for your interest in contributing to GuildBoard! We welcome all types 
    * **Bug report**: describe the steps to reproduce, expected vs. actual behavior, and any relevant logs or screenshots.
    * **Feature request**: describe the desired functionality, possible use cases, and any proposed solutions or examples.
 
-\== How to Contribute Code
+== How to Contribute Code
 
 ## . Fork the repository and clone your fork:
 
@@ -24,11 +24,11 @@ git checkout -b feature/your-feature-name
 -----------------------------------------
 
 . Implement your changes following our coding conventions:
-\*
-\*\* Use TypeScript and Angular best practices.
-\*\* Run `npm run lint` and fix any ESLint errors.
-\*\* Add or update unit tests; ensure test coverage.
-\*\* Write clear commit messages following Conventional Commits:
+*
+*\* Use TypeScript and Angular best practices.
+*\* Run `npm run lint` and fix any ESLint errors.
+*\* Add or update unit tests; ensure test coverage.
+*\* Write clear commit messages following Conventional Commits:
 
 * `feat(auth): add logout endpoint`
 * `fix(dashboard): correct icon alignment`
@@ -38,7 +38,7 @@ git checkout -b feature/your-feature-name
 
 ## git push origin feature/your-feature-name
 
-\=== Pull Request Checklist
+=== Pull Request Checklist
 
 * [ ] PR title follows format: `<type>(<scope>): <summary>`
 * [ ] Linked to one or more issues (e.g., `Closes #123`)
@@ -47,22 +47,22 @@ git checkout -b feature/your-feature-name
 * [ ] ESLint and build pipelines pass
 * [ ] Documentation updated (README, wiki, API docs)
 
-\== Coding Standards
+== Coding Standards
 
 * **Prettier**: run `npm run format` before committing.
 * **ESLint**: run `npm run lint` to enforce code quality.
 * **Testing**: use Jest/Karma for unit tests; run `npm test`.
 
-\== Communication
+== Communication
 
 * Use GitHub Discussions for general questions and design proposals.
 * Mention reviewers using `@TomasPlatero` or team handles.
 * Be respectful and clear in comments and commit messages.
 
-\== Code of Conduct
+== Code of Conduct
 
 By participating in this project, you agree to abide by our [Code of Conduct](CODE_OF_CONDUCT.md). Please read it to understand the community norms.
 
-\== Thank You!
+== Thank You!
 
 We appreciate your contributions. Together, we make GuildBoard better for everyone.
