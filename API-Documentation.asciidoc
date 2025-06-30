@@ -1,0 +1,108 @@
+This section describes the REST API endpoints provided by the GuildBoard backend (NestJS + Supabase) and how the frontend interacts with them.
+
+\== Authentication
+
+\=== POST /auth/login
+
+Authenticate a user via Battle.net OAuth2.
+
+* **URL**:: `/auth/login`
+* **Method**:: GET
+* **Description**:: Redirects to Battle.net OAuth authorization server.
+
+\=== GET /auth/callback
+
+Handle OAuth callback and exchange code for access token.
+
+* **URL**:: `/auth/callback`
+* **Method**:: GET
+* **Query Params**:: `code` (string)
+* **Response**:: JSON with `accessToken`, `refreshToken`, and user profile.
+
+\== Guild Endpoints
+
+\=== GET /api/guild
+
+Pull basic guild information.
+
+* **URL**:: `/api/guild`
+* **Method**:: GET
+* **Headers**:: `Authorization: Bearer <accessToken>`
+* **Response**:: JSON
+  {
+  "name": "Example Guild",
+  "realm": "Azeroth",
+  "faction": "Alliance",
+  "memberCount": 42,
+  "progression": {...}
+  }
+
+\=== GET /api/guild/members
+
+Retrieve guild roster and member details.
+
+* **URL**:: `/api/guild/members`
+* **Method**:: GET
+* **Headers**:: `Authorization: Bearer <accessToken>`
+* **Response**:: Array of members:
+
+  ```json
+  [
+    {
+      "name": "PlayerOne",
+      "class": "Mage",
+      "itemLevel": 456,
+      "role": "DPS"
+    },
+    …
+  ]
+  ```
+
+\=== GET /api/guild/progression
+
+Fetch raid progression statistics.
+
+* **URL**:: `/api/guild/progression`
+* **Method**:: GET
+* **Headers**:: `Authorization: Bearer <accessToken>`
+* **Response**:: Segmented data per raid:
+
+  ```json
+  {
+    "raidName": "Castle Nathria",
+    "normal": {"bossesKilled": 6, "totalBosses": 10},
+    "heroic": {...},
+    "mythic": {...}
+  }
+  ```
+
+\== Mythic+ Endpoints
+
+\=== GET /api/mythicplus/runs
+
+Get top Mythic+ dungeon runs for each member.
+
+* **URL**:: `/api/mythicplus/runs`
+* **Method**:: GET
+* **Response**:: Array of runs:
+
+  ```json
+  [
+    {"dungeon": "Sanguine Depths","level": 20,"player": "PlayerTwo"},
+    …
+  ]
+  ```
+
+\== Error Handling
+
+All endpoints return standard HTTP codes. Error response format:
+
+```json
+{
+  "statusCode": 400,
+  "error": "Bad Request",
+  "message": "Invalid parameters"
+}
+```
+
+For more details on backend implementation, see the [GuildBoard Backend repository](https://github.com/TomasPlatero/guildboard-backend).
